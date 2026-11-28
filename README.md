@@ -1,8 +1,14 @@
 # Distributed Shopping List
 
-A local-first shopping list implemented in Go for the SDLE course at FEUP. Users create lists and edit item quantities in a terminal client. The client stores lists locally and synchronizes through a ZeroMQ proxy. Cloud nodes use gossip for membership, consistent hashing to distribute lists, and CRDTs to merge concurrent changes.
+A local-first shopping list with a terminal client and a replicated cloud service, implemented in Go.
 
 **Team T7G4** · Diogo Paulo Neves, Guilherme de Sá Guerra, Martim Moniz, Lucas Alfonsi.
+
+## Key Features
+
+- **Offline editing** keeps lists on disk and uses [CRDTs](src/crdt.go) to merge edits when clients sync.
+- **Distributed replication** uses gossip to track cloud nodes and consistent hashing to place replicas. A [ZeroMQ proxy](src/proxy_node.go) routes requests.
+- **Stress testing** launches a local cluster and checks how many items survive the workload. A three-node, three-client smoke test accounted for all 32 sent items. [Stress harness](src/stressTesting/stress.go)
 
 ## Run locally
 
